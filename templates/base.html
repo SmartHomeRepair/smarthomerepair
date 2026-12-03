@@ -101,6 +101,24 @@
     src="https://www.facebook.com/tr?id=1467767738208876&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
+    <!-- Pixel events: Contact on call/WhatsApp click, Lead on booking form -->
+    <script>
+    (function () {
+      function track(name, params) {
+        if (typeof fbq === 'function') { fbq('track', name, params || {}); }
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/^tel:/i.test(href)) {
+          track('Contact', { content_name: 'Phone Call' });
+        } else if (/(wa\.me|whatsapp\.com|api\.whatsapp)/i.test(href)) {
+          track('Contact', { content_name: 'WhatsApp' });
+        }
+      }, true);
+    })();
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
