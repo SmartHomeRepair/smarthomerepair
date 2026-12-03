@@ -83,8 +83,19 @@
 
     <script>function toggleMenu(){var m=document.getElementById('mm');if(!m)return;var open=m.classList.toggle('open');m.setAttribute('aria-hidden',open?'false':'true');var b=document.getElementById('mmBtn');if(b)b.setAttribute('aria-expanded',open?'true':'false');document.body.classList.toggle('menu-open',open)}function closeMM(){var m=document.getElementById('mm');if(!m)return;m.classList.remove('open');m.setAttribute('aria-hidden','true');var b=document.getElementById('mmBtn');if(b)b.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}function closeModal(){var m=document.getElementById('modalOverlay');if(m)m.classList.remove('active')}</script>
     {% block extra_head %}{% endblock %}
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLSQ93CG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 </head>
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MLSQ93CG"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <div class="top-bar">
