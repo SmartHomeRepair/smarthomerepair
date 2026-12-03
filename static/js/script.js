@@ -162,14 +162,7 @@ function sendBooking(form, ids){
                     '*Details:* ' + (details || 'N/A') + '\n\n' +
                     (purpose === 'booking' ? 'Please confirm my booking.' : 'Please review this ' + purpose + '.');
 
-    if (typeof fbq === 'function') {
-        fbq('track', purpose === 'booking' ? 'Lead' : 'Contact', {
-            content_name: purpose === 'booking' ? ((form && form.id) || 'Booking Form') : 'Support Form'
-        });
-    }
-    setTimeout(function () {
-        window.location.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(message);
-    }, 250);
+    window.location.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(message);
     return true;
 }
 
