@@ -83,6 +83,24 @@
 
     <script>function toggleMenu(){var m=document.getElementById('mm');if(!m)return;var open=m.classList.toggle('open');m.setAttribute('aria-hidden',open?'false':'true');var b=document.getElementById('mmBtn');if(b)b.setAttribute('aria-expanded',open?'true':'false');document.body.classList.toggle('menu-open',open)}function closeMM(){var m=document.getElementById('mm');if(!m)return;m.classList.remove('open');m.setAttribute('aria-hidden','true');var b=document.getElementById('mmBtn');if(b)b.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}function closeModal(){var m=document.getElementById('modalOverlay');if(m)m.classList.remove('active')}</script>
     {% block extra_head %}{% endblock %}
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1467767738208876');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1467767738208876&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
